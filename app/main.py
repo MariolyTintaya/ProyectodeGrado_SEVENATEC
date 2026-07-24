@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import auth, productos
+from app.routers import auth, productos,ocr 
 
 app = FastAPI(
     title="SevenAtec API",
@@ -18,7 +18,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(productos.router)
-
+app.include_router(ocr.router)
 @app.get("/")
 def root():
     return {
